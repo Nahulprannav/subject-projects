@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexCart - E-Commerce OOSE Core</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="notification-container"></div>
+    
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-layer-group"></i> NexCart
+        </div>
+        <div class="nav-links">
+            <button class="cart-btn" id="cart-toggle-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Cart
+                <span id="cart-count">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="page-header">
+            <h1>Premium E-Commerce Experience</h1>
+            <p>Powered by Object-Oriented Software Engineering Design Patterns</p>
+            <div class="pattern-tags">
+                <span class="tag">Singleton</span>
+                <span class="tag">Factory</span>
+                <span class="tag">Strategy</span>
+                <span class="tag">Observer</span>
+            </div>
+        </header>
+
+        <section class="products-grid" id="products-grid">
+            <!-- Products injected by JS -->
+        </section>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <aside class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button id="close-cart-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items injected by JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </aside>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Checkout</h2>
+                <button id="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Select your payment method (Strategy Pattern):</p>
+                <div class="payment-methods">
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="creditCard" checked>
+                        <div class="payment-card">
+                            <i class="fa-solid fa-credit-card"></i>
+                            <span>Credit Card</span>
+                        </div>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="paypal">
+                        <div class="payment-card">
+                            <i class="fa-brands fa-paypal"></i>
+                            <span>PayPal</span>
+                        </div>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="crypto">
+                        <div class="payment-card">
+                            <i class="fa-brands fa-bitcoin"></i>
+                            <span>Crypto</span>
+                        </div>
+                    </label>
+                </div>
+                <button class="pay-btn" id="pay-btn">Pay Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Resource & Cost Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="icon">☁️</span>
+                <h2>CloudAdmin</h2>
+            </div>
+            <nav>
+                <a href="#" class="active"><span class="nav-icon">📊</span> Overview</a>
+                <a href="#"><span class="nav-icon">🖥️</span> Instances</a>
+                <a href="#"><span class="nav-icon">💰</span> Billing</a>
+                <a href="#"><span class="nav-icon">⚙️</span> Settings</a>
+                <a href="../index.html" class="back-link"><span class="nav-icon">⬅️</span> Main Menu</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="search">
+                    <input type="text" placeholder="Search resources...">
+                </div>
+                <div class="profile">
+                    <div class="notification">🔔<span class="badge">3</span></div>
+                    <div class="avatar">Admin</div>
+                </div>
+            </header>
+
+            <div class="scroll-content">
+                <div class="page-header">
+                    <h1>Resource Overview</h1>
+                    <button id="provisionBtn" class="primary-btn">+ Provision Instance</button>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Current Monthly Cost</h3>
+                        <div class="value cost-value">$<span id="totalCost">245.50</span></div>
+                        <div class="trend positive">↑ 12% vs last month</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Instances</h3>
+                        <div class="value"><span id="activeInstances">4</span></div>
+                        <div class="trend">Running smoothly</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Avg CPU Utilization</h3>
+                        <div class="value"><span id="cpuUsage">45</span>%</div>
+                        <div class="progress-bar"><div class="fill" id="cpuBar" style="width: 45%;"></div></div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Network Traffic</h3>
+                        <div class="value" id="networkTraffic">1.2 TB</div>
+                        <div class="sparkline" id="networkChart"></div>
+                    </div>
+                </div>
+
+                <!-- Main Layout -->
+                <div class="dashboard-grid">
+                    <!-- Instances Table -->
+                    <div class="panel instances-panel">
+                        <div class="panel-header">
+                            <h2>Running Instances</h2>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>CPU</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="instancesTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Cost Chart -->
+                    <div class="panel chart-panel">
+                        <div class="panel-header">
+                            <h2>Live Cost vs Usage Rate</h2>
+                        </div>
+                        <div class="live-chart" id="liveChart">
+                            <!-- JS generates bars -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

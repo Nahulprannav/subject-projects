@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Security Suite (CCS340)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="layout">
+        <aside class="sidebar">
+            <h1 class="glitch" data-text="SecSuite_v3">SecSuite_v3</h1>
+            <nav>
+                <button class="nav-btn active" data-target="stego">Steganography</button>
+                <button class="nav-btn" data-target="crypto">Cryptography</button>
+                <button class="nav-btn" data-target="threats">Threat Radar</button>
+                <a href="../index.html" class="nav-btn return-btn">Abort & Return</a>
+            </nav>
+            <div class="system-status">
+                <p>Status: <span class="status-ok">SECURE</span></p>
+                <p>Uplink: <span class="status-ok">ONLINE</span></p>
+            </div>
+        </aside>
+
+        <main class="content">
+            <!-- Steganography Tool -->
+            <section id="stego" class="tool-section active">
+                <header><h2>Image Steganography Engine</h2></header>
+                <div class="grid-2">
+                    <div class="panel">
+                        <h3>1. Load Carrier Image</h3>
+                        <input type="file" id="imageInput" accept="image/png, image/jpeg">
+                        <canvas id="stegoCanvas"></canvas>
+                    </div>
+                    <div class="panel">
+                        <h3>2. Secret Payload</h3>
+                        <textarea id="secretText" placeholder="Enter text to hide..."></textarea>
+                        <div class="actions">
+                            <button id="btnHide" class="action-btn">Encrypt & Hide</button>
+                            <button id="btnExtract" class="action-btn outline">Extract Payload</button>
+                        </div>
+                        <div id="stegoOutput" class="terminal-output">> Awaiting instruction...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cryptography Simulator -->
+            <section id="crypto" class="tool-section hidden">
+                <header><h2>Symmetric Encryption (AES Sim)</h2></header>
+                <div class="panel crypto-panel">
+                    <div class="input-group">
+                        <label>Target Data</label>
+                        <textarea id="cryptoInput" placeholder="Initial plaintext data..."></textarea>
+                    </div>
+                    <div class="input-group" style="margin-top: 20px;">
+                        <label>Secret Key (Hex)</label>
+                        <input type="text" id="cryptoKey" value="0x8F9A2C">
+                    </div>
+                    <div class="actions center">
+                        <button id="btnEncrypt" class="action-btn">ENCRYPT (Lock)</button>
+                        <button id="btnDecrypt" class="action-btn outline">DECRYPT (Unlock)</button>
+                    </div>
+                    <div class="input-group">
+                        <label>Ciphertext Result</label>
+                        <textarea id="cryptoOutput" readonly></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Threat Radar -->
+            <section id="threats" class="tool-section hidden">
+                <header><h2>Global Threat Radar</h2></header>
+                <div class="radar-container">
+                    <div class="radar">
+                        <div class="sweep"></div>
+                        <div class="blip" style="top:30%;left:40%;"></div>
+                        <div class="blip" style="top:70%;left:80%;"></div>
+                        <div class="blip" style="top:20%;left:75%;"></div>
+                    </div>
+                    <div class="threat-log" id="threatLog">
+                        <!-- JS logs go here -->
+                        <div>> Initializing radar...</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
